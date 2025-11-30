@@ -80,12 +80,14 @@ we don't bother with that combination.
 */
 
 ///cbindgen:ignore
-#[cfg(not(any(windows, webgl)))]
+#[cfg(not(any(windows, webgl, wasm64_webgl)))]
 mod egl;
 #[cfg(Emscripten)]
 mod emscripten;
 #[cfg(webgl)]
 mod web;
+#[cfg(wasm64_webgl)]
+mod wasm64;
 #[cfg(windows)]
 mod wgl;
 
@@ -98,15 +100,20 @@ mod queue;
 
 pub use fence::Fence;
 
-#[cfg(not(any(windows, webgl)))]
+#[cfg(not(any(windows, webgl, wasm64_webgl)))]
 pub use self::egl::{AdapterContext, AdapterContextLock};
-#[cfg(not(any(windows, webgl)))]
+#[cfg(not(any(windows, webgl, wasm64_webgl)))]
 pub use self::egl::{Instance, Surface};
 
 #[cfg(webgl)]
 pub use self::web::AdapterContext;
 #[cfg(webgl)]
 pub use self::web::{Instance, Surface};
+
+#[cfg(wasm64_webgl)]
+pub use self::wasm64::AdapterContext;
+#[cfg(wasm64_webgl)]
+pub use self::wasm64::{Instance, Surface};
 
 #[cfg(windows)]
 use self::wgl::AdapterContext;

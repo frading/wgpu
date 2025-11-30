@@ -20,5 +20,6 @@ rust-version = "1.76"
 webgl = ["wgpu-hal/gles"]
 
 # Depend on wgpu-hal conditionally, so that the above features only apply to wgpu-hal on this set of platforms.
-[target.'cfg(all(target_arch = "wasm32", not(target_os = "emscripten")))'.dependencies]
+# Include both wasm32 and wasm64
+[target.'cfg(all(any(target_arch = "wasm32", target_arch = "wasm64"), not(target_os = "emscripten")))'.dependencies]
 wgpu-hal.workspace = true

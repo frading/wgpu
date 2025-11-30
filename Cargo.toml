@@ -221,7 +221,7 @@ windows-core = { version = "0.62", default-features = false }
 
 # Gles dependencies
 khronos-egl = "6"
-glow = "0.16"
+glow = { version = "0.16", path = "/home/gui/work/web/github/frading/glow" }
 glutin = { version = "0.31", default-features = false }
 glutin-winit = { version = "0.4", default-features = false }
 glutin_wgl_sys = "0.6"
